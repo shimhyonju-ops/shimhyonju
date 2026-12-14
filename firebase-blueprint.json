@@ -1,0 +1,312 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered bookstore customer or admin profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 300 },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "telegramChatId": { "type": "string", "maxLength": 64 },
+        "telegramLinkCode": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "phone", "address", "role", "createdAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted admin role assignment document",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Genre": {
+      "title": "Genre",
+      "description": "Bookstore category / genre",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9-]+$" },
+        "russianName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "accentTone": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "russianName", "description", "accentTone", "createdAt"]
+    },
+    "Author": {
+      "title": "Author",
+      "description": "Book author biography record",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "bio": { "type": "string", "maxLength": 1000 },
+        "country": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "bio", "country", "createdAt"]
+    },
+    "Book": {
+      "title": "Book",
+      "description": "Catalog book product document",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[a-z0-9-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "authorBio": { "type": "string", "maxLength": 1000 },
+        "authorCountry": { "type": "string", "maxLength": 80 },
+        "genreId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "genreName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "genreSlug": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "genreRussianName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "publisher": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "publishedYear": { "type": "integer" },
+        "isbn": { "type": "string", "maxLength": 40 },
+        "pages": { "type": "integer" },
+        "price": { "type": "integer" },
+        "originalPrice": { "type": "integer" },
+        "coverUrl": { "type": "string", "maxLength": 500 },
+        "coverPalette": { "type": "string", "maxLength": 40 },
+        "stockQuantity": { "type": "integer" },
+        "ratingAvg": { "type": "string", "maxLength": 10 },
+        "reviewCount": { "type": "integer" },
+        "isPopular": { "type": "boolean" },
+        "isNewArrival": { "type": "boolean" },
+        "isBestseller": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "slug",
+        "authorId",
+        "authorName",
+        "genreId",
+        "genreName",
+        "genreSlug",
+        "genreRussianName",
+        "description",
+        "publisher",
+        "publishedYear",
+        "pages",
+        "price",
+        "coverUrl",
+        "coverPalette",
+        "stockQuantity",
+        "ratingAvg",
+        "reviewCount",
+        "isPopular",
+        "isNewArrival",
+        "isBestseller",
+        "isFeatured",
+        "createdAt"
+      ]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Shopping cart item scoped under user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "bookId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "price": { "type": "integer" },
+        "originalPrice": { "type": "integer" },
+        "coverUrl": { "type": "string", "maxLength": 500 },
+        "coverPalette": { "type": "string", "maxLength": 40 },
+        "stockQuantity": { "type": "integer" },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "genreName": { "type": "string", "maxLength": 80 },
+        "quantity": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "bookId", "title", "slug", "price", "coverUrl", "coverPalette", "stockQuantity", "authorName", "genreName", "quantity", "createdAt"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "User wishlist book bookmark",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "bookId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "bookId", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userEmail": { "type": "string", "maxLength": 200 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "shippingAddress": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "paymentMethod": { "type": "string", "enum": ["cash_on_delivery", "online_card"] },
+        "paymentStatus": { "type": "string", "enum": ["unpaid_cod", "awaiting_payment_gateway", "paid"] },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Processing", "Shipped", "Delivered", "Cancelled"] },
+        "subtotal": { "type": "integer" },
+        "discountAmount": { "type": "integer" },
+        "totalAmount": { "type": "integer" },
+        "promoCode": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "userEmail",
+        "customerName",
+        "customerPhone",
+        "shippingAddress",
+        "paymentMethod",
+        "paymentStatus",
+        "status",
+        "subtotal",
+        "discountAmount",
+        "totalAmount",
+        "promoCode",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Line item inside an order subcollection",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "bookId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "bookTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "unitPrice": { "type": "integer" },
+        "quantity": { "type": "integer" },
+        "lineTotal": { "type": "integer" }
+      },
+      "required": ["orderId", "userId", "bookId", "bookTitle", "unitPrice", "quantity", "lineTotal"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer book rating and review",
+      "type": "object",
+      "properties": {
+        "bookId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string", "minLength": 3, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookId", "userId", "authorName", "rating", "comment", "createdAt"]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Active discount promo code",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 500 },
+        "code": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "discountPercent": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "validUntil": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "code", "discountPercent", "active", "validUntil", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Contact form inquiry",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "createdAt"]
+    },
+    "MetaSeedStatus": {
+      "title": "MetaSeedStatus",
+      "description": "One-time catalog seeding sentinel",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "version": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seeded", "version", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profile and PII document"
+    },
+    "/users/{userId}/cartItems/{bookId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Shopping cart items owned by user"
+    },
+    "/users/{userId}/favorites/{bookId}": {
+      "schema": { "$ref": "#/entities/Favorite" },
+      "description": "Wishlist bookmarks owned by user"
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Explicit admin UID markers"
+    },
+    "/genres/{genreId}": {
+      "schema": { "$ref": "#/entities/Genre" },
+      "description": "Public bookstore genres"
+    },
+    "/authors/{authorId}": {
+      "schema": { "$ref": "#/entities/Author" },
+      "description": "Public book authors"
+    },
+    "/books/{bookId}": {
+      "schema": { "$ref": "#/entities/Book" },
+      "description": "Public bookstore book catalog"
+    },
+    "/books/{bookId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Book reviews subcollection"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders"
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Order line items subcollection"
+    },
+    "/promotions/{promoId}": {
+      "schema": { "$ref": "#/entities/Promotion" },
+      "description": "Active discount promotions"
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact form submissions"
+    },
+    "/meta/{docId}": {
+      "schema": { "$ref": "#/entities/MetaSeedStatus" },
+      "description": "Database initialization metadata"
+    }
+  }
+}
