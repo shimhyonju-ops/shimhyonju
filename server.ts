@@ -236,7 +236,10 @@ async function startServer() {
   if (isProduction) {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
-    app.get('/{*splat}', (_req, res) => {
+    app.use((req, res, next) => {
+      if (req.method !== 'GET' || req.path.startsWith('/api/')) {
+        return next();
+      }
       res.sendFile(path.join(distDir, 'index.html'));
     });
   } else {
